@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Nosotros - Centinela Digital{% endblock %}
+{% block nav_nosotros %}activo{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+.hero-nosotros{background:linear-gradient(135deg,#8B0000 0%,#a50000 100%);color:#fff;padding:50px 30px;border-radius:16px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero-nosotros::before{content:'🛡️';position:absolute;right:-30px;top:-40px;font-size:200px;opacity:.07}
+.hero-nosotros h2{font-size:32px;font-weight:800;margin-bottom:10px;position:relative}
+.hero-nosotros p{opacity:.9;font-size:15px;max-width:640px;line-height:1.7;position:relative}
+.creador-card{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:24px;text-align:center;transition:.2s}
+.creador-card:hover{transform:translateY(-3px);box-shadow:var(--sombra-md);border-color:#fca5a5}
+.creador-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#8B0000,#a50000);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:0 auto 14px}
+.creador-card h4{font-size:16px;margin-bottom:4px}
+.creador-rol{font-size:12.5px;color:var(--rojo);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px}
+.creador-card p{font-size:13px;color:var(--texto-mut);line-height:1.6}
+#mapa-riesgo{height:480px;border-radius:14px;border:1px solid var(--borde);z-index:1}
+.leyenda-mapa{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
+.leyenda-mapa span{display:inline-flex;align-items:center;gap:6px}
+.leyenda-mapa i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.valor-item{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:12px;background:#f9fafb;margin-bottom:10px}
+.valor-ic{width:42px;height:42px;border-radius:10px;background:#fdf2f2;color:var(--rojo);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.valor-item strong{display:block;font-size:14px;margin-bottom:2px}
+.valor-item span{font-size:12.5px;color:var(--texto-mut);line-height:1.5}
+.faq-item{background:#fff;border:1px solid var(--borde);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.faq-item summary{padding:16px 20px;cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:20px;color:var(--rojo);font-weight:700}
+.faq-item[open] summary::after{content:'−'}
+.faq-item p{padding:0 20px 16px;font-size:13.5px;color:var(--texto-mut);line-height:1.6}
+.stats-nosotros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.stat-n{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:22px;text-align:center}
+.stat-n .num{font-size:30px;font-weight:800;color:var(--rojo);line-height:1}
+.stat-n .lbl{font-size:12.5px;color:var(--texto-mut);margin-top:6px}
+@media(max-width:900px){ .hero-nosotros h2{font-size:24px} #mapa-riesgo{height:340px} }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+
+  <div class="hero-nosotros">
+    <h2>Acerca de Centinela Digital</h2>
+    <p>Somos una plataforma ciudadana que conecta a la comunidad de Chimalhuacán con instituciones especializadas para prevenir y atender situaciones de violencia. Creemos en la tecnología como puente para construir entornos más seguros y dignos.</p>
+  </div>
+
+  <div class="stats-nosotros">
+    <div class="stat-n"><div class="num">{{ total_reportes|default(0) }}</div><div class="lbl">Reportes registrados</div></div>
+    <div class="stat-n"><div class="num">{{ total_instituciones|default(0) }}</div><div class="lbl">Instituciones aliadas</div></div>
+    <div class="stat-n"><div class="num">{{ cerrados|default(0) }}</div><div class="lbl">Casos cerrados</div></div>
+    <div class="stat-n"><div class="num">{{ total_usuarios|default(0) }}</div><div class="lbl">Usuarios activos</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:28px">
+    <div class="card-header"><h3>🎯 Nuestra misión</h3></div>
+    <p style="font-size:14px;line-height:1.8;color:#374151">
+      Brindar a la ciudadanía de Chimalhuacán un canal seguro, confidencial y accesible para reportar situaciones de riesgo, y canalizarlas de manera oportuna a las instituciones adecuadas. Buscamos que ninguna denuncia quede en el olvido y que cada persona pueda ejercer su derecho a vivir sin violencia.
+    </p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-header"><h3>👥 Creadores del proyecto</h3></div>
+      <div class="grid-2" style="gap:16px">
+        <div class="creador-card">
+          <div class="creador-avatar">A</div>
+          <h4>Ana Martínez</h4>
+          <div class="creador-rol">Desarrolladora Full Stack</div>
+          <p>Encargada del backend en Flask, integración con MySQL y arquitectura del sistema.</p>
+        </div>
+        <div class="creador-card">
+          <div class="creador-avatar">L</div>
+          <h4>Luis Hernández</h4>
+          <div class="creador-rol">Diseñador UX/UI</div>
+          <p>Responsable del diseño visual, experiencia de usuario y accesibilidad de la plataforma.</p>
+        </div>
+        <div class="creador-card">
+          <div class="creador-avatar">M</div>
+          <h4>María López</h4>
+          <div class="creador-rol">Analista de Datos</div>
+          <p>Encargada del análisis de reportes y generación de estadísticas de riesgo.</p>
+        </div>
+        <div class="creador-card">
+          <div class="creador-avatar">J</div>
+          <h4>Jorge Ramírez</h4>
+          <div class="creador-rol">Coordinador de Proyecto</div>
+          <p>Gestión con instituciones aliadas y vinculación comunitaria en Chimalhuacán.</p>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--texto-mut);margin-top:16px;text-align:center">
+        Proyecto desarrollado en 2025 como parte de una iniciativa de prevención comunitaria.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3>💡 Nuestros valores</h3></div>
+      <div class="valor-item">
+        <div class="valor-ic">🔒</div>
+        <div><strong>Confidencialidad</strong><span>Protegemos la identidad de cada persona que reporta.</span></div>
+      </div>
+      <div class="valor-item">
+        <div class="valor-ic">🤝</div>
+        <div><strong>Empatía</strong><span>Escuchamos sin juzgar y acompañamos cada caso.</span></div>
+      </div>
+      <div class="valor-item">
+        <div class="valor-ic">⚡</div>
+        <div><strong>Rapidez</strong><span>Canalizamos con urgencia los casos de mayor riesgo.</span></div>
+      </div>
+      <div class="valor-item">
+        <div class="valor-ic">📊</div>
+        <div><strong>Transparencia</strong><span>Damos seguimiento visible a cada reporte.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:28px">
+    <div class="card-header">
+      <h3>🗺️ Mapa interactivo de zonas de riesgo — Chimalhuacán</h3>
+      <span class="badge rojo">{{ zonas|length if zonas else 0 }} zonas registradas</span>
+    </div>
+    <p style="font-size:13px;color:var(--texto-mut);margin-bottom:14px">
+      Visualización geográfica de las colonias con mayor incidencia reportada. Da clic en cada punto para ver detalles.
+    </p>
+    <div id="mapa-riesgo"></div>
+    <div class="leyenda-mapa">
+      <span><i style="background:#ef4444"></i> Crítica</span>
+      <span><i style="background:#f59e0b"></i> Alta</span>
+      <span><i style="background:#3b82f6"></i> Media</span>
+      <span><i style="background:#10b981"></i> Baja</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>❓ Preguntas frecuentes</h3></div>
+    <details class="faq-item"><summary>¿Mis datos son realmente anónimos?</summary>
+      <p>Sí. Los reportes se manejan de forma confidencial y solo el personal autorizado puede ver la información necesaria para atender cada caso.</p></details>
+    <details class="faq-item"><summary>¿Cuánto tarda en atenderse un reporte?</summary>
+      <p>Los reportes con nivel de riesgo Crítica o Alta se canalizan de inmediato a las instituciones correspondientes. Los de riesgo Medio o Bajo se atienden en un plazo de 24 a 72 horas.</p></details>
+    <details class="faq-item"><summary>¿Qué pasa si no tengo acceso a internet?</summary>
+      <p>Puedes llamar directamente a las líneas de emergencia (911) o acudir a la institución más cercana. La plataforma es un canal adicional, no un sustituto de los servicios de emergencia.</p></details>
+    <details class="faq-item"><summary>¿Cómo puedo colaborar con el proyecto?</summary>
+      <p>Si eres parte de una institución interesada en sumarse como aliada, escríbenos desde la sección de contacto o acude a nuestras oficinas.</p></details>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Mapa centrado en Chimalhuacán, Estado de México
+const mapa = L.map('mapa-riesgo').setView([19.4210, -98.9490], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '© OpenStreetMap'
+}).addTo(mapa);
+
+const COLORES = {
+  'Crítica': '#ef4444',
+  'Alta':    '#f59e0b',
+  'Media':   '#3b82f6',
+  'Baja':    '#10b981'
+};
+
+const zonas = {{ zonas|tojson|safe if zonas else '[]' }};
+
+zonas.forEach(z => {
+  const color = COLORES[z.nivel_riesgo] || '#6b7280';
+  const radio = z.nivel_riesgo === 'Crítica' ? 14 : z.nivel_riesgo === 'Alta' ? 11 : z.nivel_riesgo === 'Media' ? 9 : 7;
+  const marcador = L.circleMarker([z.latitud, z.longitud], {
+    radius: radio,
+    fillColor: color,
+    color: '#fff',
+    weight: 2,
+    opacity: 1,
+    fillOpacity: 0.85
+  }).addTo(mapa);
+
+  marcador.bindPopup(`
+    <div style="font-family:system-ui,sans-serif;min-width:200px">
+      <strong style="color:#8B0000;font-size:14px">${z.colonia}</strong><br>
+      <span style="display:inline-block;background:${color};color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin:6px 0">
+        Riesgo ${z.nivel_riesgo}
+      </span><br>
+      <span style="font-size:12px;color:#6b7280">${z.descripcion || 'Sin descripción'}</span><br>
+      <span style="font-size:12px;color:#6b7280">Reportes: <strong>${z.reportes || 0}</strong></span>
+    </div>
+  `);
+});
+
+// Si no hay zonas, mostrar mensaje
+if (zonas.length === 0) {
+  L.popup()
+    .setLatLng([19.4210, -98.9490])
+    .setContent('<div style="font-family:system-ui;text-align:center;padding:8px"><strong>Chimalhuacán</strong><br><small>Aún no hay zonas de riesgo registradas.</small></div>')
+    .openOn(mapa);
+}
+</script>
+{% endblock %}
